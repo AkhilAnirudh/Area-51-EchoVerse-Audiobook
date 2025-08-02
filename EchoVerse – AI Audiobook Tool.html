@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!-- saved from url=(0122)file:///C:/Users/akhil/AppData/Local/Microsoft/Windows/INetCache/IE/AW9U6FSM/EchoVerse_%E2%80%93_AI_Audiobook_Tool[1].html -->
+<html lang="en" class="dark"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EchoVerse – AI Audiobook Tool</title>
+  <link href="file:///C:/Users/akhil/AppData/Local/Microsoft/Windows/INetCache/IE/AW9U6FSM/EchoVerse%20%E2%80%93%20AI%20Audiobook%20Tool_files/tailwind.min.css" rel="stylesheet">
+  <script>
+    let pastNarrations = [];
+
+    function generateAudio() {
+      const text = document.getElementById('text-input').value;
+      const voiceSelect = document.getElementById('voice');
+      const voice = voiceSelect.value;
+      const tone = document.getElementById('tone').value;
+      const rewrittenText = rewriteText(text, tone);
+
+      const utterance = new SpeechSynthesisUtterance(rewrittenText);
+      utterance.voice = speechSynthesis.getVoices().find(v => v.name === voice) || null;
+      utterance.lang = 'en-US';
+      speechSynthesis.speak(utterance);
+
+      pastNarrations.unshift({ original: text, rewritten: rewrittenText, tone, voice });
+      updateHistory();
+    }
+
+    function rewriteText(text, tone) {
+      return `[${tone} Tone] ` + text;
+    }
+
+    function updateHistory() {
+      const history = document.getElementById('history');
+      history.innerHTML = '';
+      pastNarrations.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'p-4 mb-4 border border-indigo-600 rounded-lg bg-indigo-900 text-white';
+        div.innerHTML = `
+          <p class="text-sm text-yellow-300 mb-1">Narration ${pastNarrations.length - index}</p>
+          <p class="text-xs text-gray-300 mb-2">Tone: ${item.tone} | Voice: ${item.voice}</p>
+          <div class="grid grid-cols-2 gap-4 text-sm">
+            <div><strong>Original:</strong><br>${item.original}</div>
+            <div><strong>Rewritten:</strong><br>${item.rewritten}</div>
+          </div>
+        `;
+        history.appendChild(div);
+      });
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+  </script>
+</head>
+<body class="bg-gradient-to-b from-purple-950 to-purple-800 text-white min-h-screen">
+  <header class="bg-purple-950 p-4 flex justify-between items-center shadow-lg">
+    <div class="flex items-center gap-3">
+      <img src="file:///C:/Users/akhil/AppData/Local/Microsoft/Windows/INetCache/IE/AW9U6FSM/EchoVerse%20%E2%80%93%20AI%20Audiobook%20Tool_files/Audio-audio.svg" alt="EchoVerse Logo" class="w-8 h-8">
+      <div>
+        <h1 class="text-2xl font-bold tracking-wide">EchoVerse</h1>
+        <p class="text-sm text-gray-300">AI-Powered Audiobook Creator</p>
+      </div>
+    </div>
+    <button onclick="toggleTheme()" class="text-yellow-400 text-2xl">🌓</button>
+  </header>
+
+  <main class="p-6 max-w-3xl mx-auto">
+    <section class="mb-6">
+      <label class="block text-lg font-semibold mb-2">Enter or upload text:</label>
+      <textarea id="text-input" rows="5" class="w-full p-4 rounded-lg text-black" placeholder="Paste or type your content here..."></textarea>
+    </section>
+
+    <div class="flex flex-col md:flex-row gap-4 mb-6">
+      <div class="flex-1">
+        <label class="block font-semibold mb-1">Choose Tone</label>
+        <select id="tone" class="w-full p-2 rounded text-black">
+          <option>Neutral</option>
+          <option>Suspenseful</option>
+          <option>Inspiring</option>
+        </select>
+      </div>
+      <div class="flex-1">
+        <label class="block font-semibold mb-1">Choose Voice</label>
+        <select id="voice" class="w-full p-2 rounded text-black">
+          <option>Google US English</option>
+          <option>Google UK English Male</option>
+          <option>Google UK English Female</option>
+        </select>
+      </div>
+    </div>
+
+    <button onclick="generateAudio()" class="w-full bg-yellow-400 hover:bg-yellow-300 text-black py-3 px-6 rounded-lg text-lg font-bold shadow-md">▶ Generate Audiobook</button>
+
+    <section class="mt-10">
+      <h2 class="text-xl font-bold mb-4">Past Narrations</h2>
+      <div id="history"><div class="p-4 mb-4 border border-indigo-600 rounded-lg bg-indigo-900 text-white">
+          <p class="text-sm text-yellow-300 mb-1">Narration 3</p>
+          <p class="text-xs text-gray-300 mb-2">Tone: Neutral | Voice: Google US English</p>
+          <div class="grid grid-cols-2 gap-4 text-sm">
+            <div><strong>Original:</strong><br>hello world
+</div>
+            <div><strong>Rewritten:</strong><br>[Neutral Tone] hello world
+</div>
+          </div>
+        </div><div class="p-4 mb-4 border border-indigo-600 rounded-lg bg-indigo-900 text-white">
+          <p class="text-sm text-yellow-300 mb-1">Narration 2</p>
+          <p class="text-xs text-gray-300 mb-2">Tone: Neutral | Voice: Google US English</p>
+          <div class="grid grid-cols-2 gap-4 text-sm">
+            <div><strong>Original:</strong><br>hello</div>
+            <div><strong>Rewritten:</strong><br>[Neutral Tone] hello</div>
+          </div>
+        </div><div class="p-4 mb-4 border border-indigo-600 rounded-lg bg-indigo-900 text-white">
+          <p class="text-sm text-yellow-300 mb-1">Narration 1</p>
+          <p class="text-xs text-gray-300 mb-2">Tone: Neutral | Voice: Google US English</p>
+          <div class="grid grid-cols-2 gap-4 text-sm">
+            <div><strong>Original:</strong><br>hello</div>
+            <div><strong>Rewritten:</strong><br>[Neutral Tone] hello</div>
+          </div>
+        </div></div>
+    </section>
+  </main>
+
+  <footer class="text-center text-sm p-4 bg-purple-950 text-gray-300">
+    © 2025 EchoVerse • Built with HTML, JS, Tailwind CSS • Inspired by Audible UI
+  </footer>
+
+
+</body></html>
